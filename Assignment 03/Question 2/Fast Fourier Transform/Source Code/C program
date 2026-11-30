@@ -1,0 +1,10 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct {// a struct representing 3D volumn with a 1D blocl and mapped pointers
+
+int N;
+float *realdata;// contigous N^3 block for real numbers
+float *imgdata;// contigious N^3 block for complex numbers
+float ***realsheets; // pointer grid that points 
+};
