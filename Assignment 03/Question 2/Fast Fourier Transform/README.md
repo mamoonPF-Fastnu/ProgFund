@@ -58,8 +58,10 @@ By recursively decomposing an N-point DFT into two half-size (N/2)-point sub-tra
   <b>O(N log<sub>2</sub>N)</b>
 </p>
 
-<h1 align="center" text="bold"> OUTPUT SCREENSHOTS</h1>
+<h1 align="center" text="bold"> INPUT &O OUTPUT SCREENSHOTS</h1>
+  <img width="232" height="363" alt="Sample 1" src="https://github.com/user-attachments/assets/fbf6f06b-1819-4382-8961-34b480026ea8" />
   <img width="1180" height="606" alt="Screenshot 2026-12-01 123705" src="https://github.com/user-attachments/assets/07e62d47-8acf-4c4e-a27a-0ce308adaf3e" />
+  <img width="154" height="363" alt="Sample 2" src="https://github.com/user-attachments/assets/11b99eea-c00e-4ed6-a484-ec4d6de1acd6" />
   <img width="1179" height="591" alt="Screenshot 2026-12-01 123945" src="https://github.com/user-attachments/assets/d0006eb9-3ff1-4242-9d6c-e855d646e1c3" />
 
 
