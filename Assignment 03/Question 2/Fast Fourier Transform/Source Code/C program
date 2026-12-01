@@ -1,10 +1,179 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
+#define PI 3.1414926
+ // Using Cooley tukey's efficient algorithm to FAST FOURIER TRANSFORM , give a (N log N )time complexcity , faster than the conventional method that use DFT rather than FFT and problem will be faced when we move on to 3D as time complexicity increase exponentially 
 
-typedef struct {// a struct representing 3D volumn with a 1D blocl and mapped pointers
+fft1D(float *real,float *img,int N){
+    // bit traversal to sort even/ood index according to colley tukey algorithm much easier than recursion 
+    for(int i=1,j=0;i<N;i++){
+        int bit=N >>1; // start at leftmost bit
+        for(;j&bit;bit>>=1){//swapping left bit 1 to 0
+            j^=bit;
+        }
+        j^= bit ;// flip first 0 to 1
 
-int N;
-float *realdata;// contigous N^3 block for real numbers
-float *imgdata;// contigious N^3 block for complex numbers
-float ***realsheets; // pointer grid that points 
-};
+        if(i<j){
+            float temp_r=real[i];
+            real[i]=real[j];
+            real[j]=temp_r;
+
+            float temp_i=img[i];
+            img[i]=img[j];
+            img[j]=img[i];    
+    }
+}
+
+//colley tukey butterfly merge
+for(int len=2 ;len<= N;len <<=1){
+    float angle=-2.0f*PI/len; // euler formula helps calclate angle at each frequency for block size len n
+    float wlen_r=cosf(angle);
+    float wlen_i=sinf(angle);
+
+    for(int i=0;i< N ;i+=len){// intializing complex numbers as w=1+0i}
+        float w_r=1.0f;
+        float w_i=0.0f;
+
+        for(int j=0;j<len/2;j++){
+        int even =i+j; // even dft elements
+        int odd = i+j+len/2 ;//odd dft elements
+
+        float v_r=real[odd]*w_r -img[odd]*w_i;
+        float v_i=real[odd]*w_i -img[odd]*w_r;
+
+        float u_r=real[even];
+        float u_i=img[even];
+
+        real[even]=u_r+v_r;
+        img[even]=u_i+v_i;
+        real[odd]=u_r-v_r;
+        img[odd]=u_i-v_i;
+
+        float next_w_r=w_r*wlen_r-w_i*wlen_i;
+        float next_w_i =w_r*wlen_i+w_i*wlen_r;
+        w_r=next_w_r; //multiplying w with wlen rotates one unit circle by angle
+        w_i=next_w_i;
+        }
+    }
+}
+}
+void fft2D(float **real_sheet,float **img_sheets,int N){
+    for(int i =0;i<N;i++){
+        fft1D(real_sheet[i],img_sheets[i],N);// fft on all rows
+    }
+    // now using a temp buffer not possible to apply 1dfft along all columns 
+    //thats why we create temp array for column 
+    float *temp_r=(float*)malloc(N*sizeof(float));
+    float *temp_i=(float*)malloc(N*sizeof(float));
+
+      // extracting all elements from top to bottom column wise
+    for(int j=0;j<N;j++){
+        for(int i=0;i<N;i++){
+            temp_r[i]=real_sheet[i][j];
+            temp_i[i]=img_sheets[i][j];
+        }
+        fft1D(temp_r,temp_i,N);
+        //plugging the values back into the column j
+        for(int i=0;i<N;i++){
+            real_sheet[i][j]=temp_r[i];
+            img_sheets[i][j]=temp_i[i];
+        }
+}
+free (temp_i);
+free (temp_r);
+}
+
+float ***allocate3D(int N,float ** flat_block){
+    // allocating N^3 float for 1d contigous memory
+    *flat_block=(float*)calloc(N*N*N,sizeof(float**));
+    //array of N sheet pointers
+    float ***grid=(float***)malloc(N*sizeof(float **));
+    
+    for(int z=0;z<N;z++){
+        //allocating N row ppointers for sheet z
+        grid[z]=(float ***)malloc(N*sizeof(float *));
+        for(int y=0;y<N;y++){
+        // mapping row pointer to flat 1d array
+        grid[z][y]=&(*flat_block)[(z*N*N)+(y*N)];
+    }
+}
+    return grid;
+}
+
+void free3D(float ***grid,float *flat_block,int N){
+    for(int z=0;z<N;z++){
+        free(grid[z]);// each sheets row pointer array
+    }
+    free(grid);//sheet pointer array
+    free(flat_block);// 1D data block
+}
+
+int main(){
+    FILE *fp=fopne("grid3d.txt","r");
+    if(fp==NULL){
+        printf("Error couldnt open file");
+        return 1;
+    }
+
+    int N;
+    fscanf(fp,"%d",&N);
+
+// transposed 3d volumn (real+img)
+float *orig_real_data,*orig_img_data;
+float *trans_real_data,*trans_img_data;
+
+float ***orig_real =allocate3D(N,&orig_real_data);
+float ***orig_img = allocate3D(N,&orig_img_data);
+float ***trans_real=allocate3D(N,&trans_real_data);
+float ***trans_img=allocate3D(N,&trans_img_data);
+
+// reading N^3 spatial value into orin_real (orig_img is allocated and initialize to 0 by calloc)
+for(int z;z<N;z++){
+    for(int y=0;y<N;y++){
+        for(int x=0;x<N;x++){
+            fscanf(fp,"%f",&orig_real[x][y][z]);
+        }
+    }
+}
+fclose(fp);
+
+//sheet wise 2Dfft of XY plane along z axis
+for(int z=0;z<N;z++){
+    fft2D(orig_real[z],orig_img[z],N);
+}
+// to overcome cache trashing of z axis
+for(int z=0;z<N;z++){
+    for(int y=0;y<N;y++){
+        for(int x=0;x<N;x++){
+            trans_real[z][y][x]=orig_real[x][y][z];
+            trans_img[z][y][x]=orig_img[x][y][z];
+        }
+    }
+}
+//finally 1dfft on the transposed real and img
+for(int z=0;z<N;z++){
+    for(int y=0;y<N;y++){
+        fft1D(trans_real[z][y],trans_img[z][y],N);
+    }
+}
+printf("3D-fft magnitude spectrum slice (z=0):\n");
+for(int y=0;y<N;y++){
+    for(int x=0;x<N;x++){
+        float re=trans_real[0][y][x];
+        float im=trans_img[0][y][x];
+        float mag=sqrtf(re*re+im*im);
+        printf("%8.3f",mag);
+    }
+    printf("\n");
+}
+free3D(orig_real,orig_real_data,N);
+free3D(orig_img,orig_img_data,N);
+free3D(trans_real,trans_real_data,N);
+free3D(trans_img,trans_img_data,N);
+
+return 0;
+}
+
+
+
+
