@@ -12,7 +12,7 @@
         <br> 1st Generations -->  Next_grid <br>
         <br> 0th Generations -->  Next_grid(swapped) <br>
         <br> 1st Generations -->  Curr_grid <br> <br>
-          <p>2nd GenerationsNext_Grid(the 0th generations grid acts as the 2nd generations grid , only two grid manipulate as multiple generations by swapping)</p>
+          <p>2nd Generations --> Next_Grid(the 0th generations grid acts as the 2nd generations grid , only two grid manipulate as multiple generations by swapping)</p>
           <br>
           <br>
 
