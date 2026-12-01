@@ -1,4 +1,4 @@
-<h4>Brief Report (Mini Report)</h4><br>
+<h1>Brief Report (Mini Report)</h1><br>
 <h3><b>REPORT</b></h3><br>
 <p>This is the pseudocode and flowchart for Convey’s Game of Life made with the implementation of dynamic memory allocations , user defined functions,Command line arguments like (int argc, char *argv) where argc is argument count like the programs name and the premade input file provided to it through command line .<\p>
 
