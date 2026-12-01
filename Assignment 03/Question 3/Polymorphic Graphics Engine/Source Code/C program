@@ -54,18 +54,20 @@ float calculateProperty(void *shapePtr ,int propertyType){
             Dot *d =(Dot *)shapePtr;
             if (propertyType==PROPERTY_AREA)return 0.0f;
             if (propertyType==PROPERTY_PERIMETER) return 0.0f;
-            if(propertyType == PROPERTY_DISTANCE) return sqrt(d->x * d->x + d->y);
+            if(propertyType == PROPERTY_DISTANCE) return sqrtf(d->x * d->x + d->y * d->y);
             break;
         }
         case TYPE_LINE:{
             Line *l=(Line *)shapePtr;
-            float len=sqrtf((l->x1 - l->x2)*(l->x2 - l->x1) + (l->y2 - l->y1)*(l->y2 - l->y1));
+            float dx=l->x2-l->x1;
+            float dy=l->y2-l->y1;
+            float len=sqrtf(dx*dx+dy*dy);
             if (propertyType==PROPERTY_AREA) return 0.0f;
             if (propertyType==PROPERTY_PERIMETER) return len;
             if(propertyType == PROPERTY_DISTANCE){
                 float midX=(l->x1 + l->x2)/2.0f;
                 float midY=(l->y1 + l->y2)/2.0f;
-                return sqrtf(midX *midX +midY+midY);
+                return sqrtf(midX*midX+midY*midY);
             }
             break;
         }
@@ -83,7 +85,7 @@ float calculateProperty(void *shapePtr ,int propertyType){
             if (propertyType == PROPERTY_DISTANCE) { 
                 float centX = (t->x1 + t->x2 + t->x3) / 3.0f;
                 float centY = (t->y1 + t->y2 +t->y3) / 3.0f;
-                return sqrtf(centX*centX*centY*centY);
+                return sqrtf(centX*centX+centY*centY);
             }
             break;
         }
@@ -135,6 +137,7 @@ float calculateProperty(void *shapePtr ,int propertyType){
             t->x2=4.0f;
             t->y2=0.0f;
             t->x3=3.0f;
+            t->y3=4.0f;
             //Square
             Square *sq=malloc(sizeof(Square));
             sq->type=TYPE_SQUARE;
@@ -159,7 +162,7 @@ float calculateProperty(void *shapePtr ,int propertyType){
             const char *shapeNames[]={"Dot", "Line","Triangle","Square","Rectangle"};
 
             //polymorphic property output
-            printf("Polymorphic Graphic Engine Report");
+            printf("Polymorphic Graphic Engine Report\n");
             printf("%-12s | %-12s | %-18s | %-18s\n","Shape","Area","Perimeter","Distance from Origin");
 
             for(int i=0;i<totalShapes;i++){
