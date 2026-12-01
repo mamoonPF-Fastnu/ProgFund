@@ -57,33 +57,3 @@ By recursively decomposing an N-point DFT into two half-size (N/2)-point sub-tra
   <b>O(N log<sub>2</sub>N)</b>
 </p>
 
-<h3>DFT vs. FFT: Complexity Comparison</h3>
-
-<table>
-  <tr>
-    <th>Algorithm</th>
-    <th>Time Complexity</th>
-    <th>Approach</th>
-  </tr>
-  <tr>
-    <td>Direct DFT</td>
-    <td>O(N<sup>2</sup>)</td>
-    <td>Direct summation</td>
-  </tr>
-  <tr>
-    <td>Cooley–Tukey FFT</td>
-    <td>O(N log<sub>2</sub>N)</td>
-    <td>Divide and conquer</td>
-  </tr>
-</table>
-
-<h3>Application to Multidimensional Data</h3>
-
-<p>
-When extended to multi-dimensional data grids, this divide-and-conquer strategy forms the foundation of high-performance physical simulations and spatial spectral analysis.
-</p>
-
-<p>
-The FFT makes frequency-domain analysis computationally practical for large-scale datasets by significantly reducing the number of operations required compared to direct DFT evaluation.
-</p>
-
