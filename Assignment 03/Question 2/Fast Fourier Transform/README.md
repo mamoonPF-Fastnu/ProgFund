@@ -19,6 +19,7 @@ For an N-element sequence x[n], the mathematical transformation yielding frequen
 
 <p align="center">
   <i>n = 0 to N - 1</i>
+
 </p>
 
 <h3>Computational Complexity of DFT</h3>
@@ -56,4 +57,10 @@ By recursively decomposing an N-point DFT into two half-size (N/2)-point sub-tra
 <p align="center">
   <b>O(N log<sub>2</sub>N)</b>
 </p>
+
+<h1 align="center" text="bold"> OUTPUT SCREENSHOTS</h1>
+  <img width="1180" height="606" alt="Screenshot 2026-12-01 123705" src="https://github.com/user-attachments/assets/07e62d47-8acf-4c4e-a27a-0ce308adaf3e" />
+  <img width="1179" height="591" alt="Screenshot 2026-12-01 123945" src="https://github.com/user-attachments/assets/d0006eb9-3ff1-4242-9d6c-e855d646e1c3" />
+
+
 
