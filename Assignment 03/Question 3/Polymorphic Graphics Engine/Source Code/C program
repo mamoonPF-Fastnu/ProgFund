@@ -50,14 +50,14 @@ float calculateProperty(void *shapePtr ,int propertyType){
     
     int typeTag=*(int *)shapePtr;
     switch (typeTag){
-        case TYPE_DOT: {
+        case TYPE_DOT:{
             Dot *d =(Dot *)shapePtr;
             if (propertyType==PROPERTY_AREA)return 0.0f;
             if (propertyType==PROPERTY_PERIMETER) return 0.0f;
             if(propertyType == PROPERTY_DISTANCE) return sqrt(d->x * d->x + d->y);
             break;
         }
-        case TYPE_LINE: {
+        case TYPE_LINE:{
             Line *l=(Line *)shapePtr;
             float len=sqrtf((l->x1 - l->x2)*(l->x2 - l->x1) + (l->y2 - l->y1)*(l->y2 - l->y1));
             if (propertyType==PROPERTY_AREA) return 0.0f;
@@ -86,6 +86,7 @@ float calculateProperty(void *shapePtr ,int propertyType){
             }
             break;
         }
+    }
         case TYPE_SQUARE:{
             Square *sq=(Square *)shapePtr;
             if (propertyType==PROPERTY_AREA)return sq->side * sq->side;
@@ -107,14 +108,74 @@ float calculateProperty(void *shapePtr ,int propertyType){
             return 0.0f; 
     }
 //storing shapes pointrs in an array of void*
-        int main() {
-            int totalshapes=5;
+ int main(){
+            int totalShapes=5;
 
             // allocating an array of void pointers to hold different shape structs
-            void ** shapes=(void **)malloc(totalShapers * sizeof(void*));
+            void **shapes=malloc(totalShapes * sizeof(void*));
 
-            //allocate 
+            //allocating different shapes structs individually 
+            //Dot 
+            Dot *d=malloc(sizeof(Dot));
+            d->type=TYPE_DOT;
+            d->x=3.0f;
+            d->y=4.0f;
+            //Line
+            Line *l= malloc(sizeof(Line));
+            l->type=TYPE_LINE;
+            l->x1=0.0f;
+            l->y1=0.0f;
+            l->x2=6.0f;
+            l->y2=8.0f;
+            //Triangle
+            Triangle *t=malloc(sizeof(Triangle));
+            t->type=TYPE_TRIANGLE;
+            t->x1=0.0f;
+            t->y1=0.0f;
+            t->x2=4.0f;
+            t->y2=0.0f;
+            t->x3=3.0f;
+            //Square
+            Square *sq=malloc(sizeof(Square));
+            sq->type=TYPE_SQUARE;
+            sq->x=5.0f;
+            sq->y=12.0f;
+            sq->side=4.0f;
+            //Rectangle
+            Rectangle *r=malloc(sizeof(Rectangle));
+            r->type=TYPE_RECTANGLE;
+            r->x=1.0f;
+            r->y=1.0f;
+            r->width=5.0f;
+            r->hight=10.0f;
 
+            //store address in void pointer array
+            shapes [0]=d;
+            shapes [1]=l;
+            shapes [2]=t;
+            shapes [3]=sq;
+            shapes [4]=r;
+
+            const char *shapeNames[]={"Dot", "Line","Triangle","Square","Rectangle"};
+
+            //polymorphic property output
+            printf("Polymorphic Graphic Engine Report");
+            printf("%-12s | %-12s | %-18s\n","Shape","Area","Perimeter","Distance from Origin");
+
+            for(int i=0;i<totalShapes;i++){
+                float area=calculateProperty(shapes[i],PROPERTY_AREA);
+                float peri=calculateProperty(shapes[i],PROPERTY_PERIMETER);
+                float dist=calculateProperty(shapes[i],PROPERTY_DISTANCE);
+
+                printf("%-12s | %-12.2f |%-12.2f|%-18.2f\n",shapeNames[i],area,peri,dist);
+            }
+            //freeing allocated memory for shapes and void pointers,lets clense heap from the terrifing void pointer based allocated memory
+            for(int i=0;i<totalShapes;i++){
+                free(shapes[i]);
+            }
+            free(shapes);
+            printf("Deallocated all the polymrphic shapes:\n");
+            return 0;
         }
 
 
