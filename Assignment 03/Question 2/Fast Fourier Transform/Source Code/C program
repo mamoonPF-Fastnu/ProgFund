@@ -4,7 +4,7 @@
 #define PI 3.1414926
  // Using Cooley tukey's efficient algorithm to FAST FOURIER TRANSFORM , give a (N log N )time complexcity , faster than the conventional method that use DFT rather than FFT and problem will be faced when we move on to 3D as time complexicity increase exponentially 
 
-fft1D(float *real,float *img,int N){
+void fft1D(float *real,float *img,int N){
     // bit traversal to sort even/ood index according to colley tukey algorithm much easier than recursion 
     for(int i=1,j=0;i<N;i++){
         int bit=N >>1; // start at leftmost bit
@@ -20,7 +20,7 @@ fft1D(float *real,float *img,int N){
 
             float temp_i=img[i];
             img[i]=img[j];
-            img[j]=img[i];    
+            img[j]=temp_i;
     }
 }
 
@@ -39,7 +39,7 @@ for(int len=2 ;len<= N;len <<=1){
         int odd = i+j+len/2 ;//odd dft elements
 
         float v_r=real[odd]*w_r -img[odd]*w_i;
-        float v_i=real[odd]*w_i -img[odd]*w_r;
+        float v_i=real[odd]*w_i +img[odd]*w_r;
 
         float u_r=real[even];
         float u_i=img[even];
@@ -85,13 +85,13 @@ free (temp_r);
 
 float ***allocate3D(int N,float ** flat_block){
     // allocating N^3 float for 1d contigous memory
-    *flat_block=(float*)calloc(N*N*N,sizeof(float**));
+    *flat_block=(float*)calloc(N*N*N,sizeof(float));
     //array of N sheet pointers
     float ***grid=(float***)malloc(N*sizeof(float **));
     
     for(int z=0;z<N;z++){
         //allocating N row ppointers for sheet z
-        grid[z]=(float ***)malloc(N*sizeof(float *));
+        grid[z]=(float **)malloc(N*sizeof(float *));
         for(int y=0;y<N;y++){
         // mapping row pointer to flat 1d array
         grid[z][y]=&(*flat_block)[(z*N*N)+(y*N)];
@@ -109,7 +109,7 @@ void free3D(float ***grid,float *flat_block,int N){
 }
 
 int main(){
-    FILE *fp=fopne("grid3d.txt","r");
+    FILE *fp=fopen("inputsample.txt","r");
     if(fp==NULL){
         printf("Error couldnt open file");
         return 1;
@@ -128,10 +128,10 @@ float ***trans_real=allocate3D(N,&trans_real_data);
 float ***trans_img=allocate3D(N,&trans_img_data);
 
 // reading N^3 spatial value into orin_real (orig_img is allocated and initialize to 0 by calloc)
-for(int z;z<N;z++){
+for(int z=0;z<N;z++){
     for(int y=0;y<N;y++){
         for(int x=0;x<N;x++){
-            fscanf(fp,"%f",&orig_real[x][y][z]);
+            fscanf(fp,"%f",&orig_real[z][y][x]);
         }
     }
 }
