@@ -59,7 +59,7 @@ By recursively decomposing an N-point DFT into two half-size (N/2)-point sub-tra
 </p>
 
 <h1 align="center" text="bold"> INPUT &O OUTPUT SCREENSHOTS</h1>
- <p align="center">1)</p> <img width="232" height="363" alt="Sample 1" src="https://github.com/user-attachments/assets/fbf6f06b-1819-4382-8961-34b480026ea8" />
+ <p align="center" textsize="30">1)</p> <img width="232" height="363" alt="Sample 1" src="https://github.com/user-attachments/assets/fbf6f06b-1819-4382-8961-34b480026ea8" />
   <img width="1180" height="606" alt="Screenshot 2026-12-01 123705" src="https://github.com/user-attachments/assets/07e62d47-8acf-4c4e-a27a-0ce308adaf3e" /><br>
         <br>------------------------------------------------------------------------------------------------------------------------------------------<br>
 
