@@ -78,7 +78,8 @@ float calculateProperty(void *shapePtr ,int propertyType){
             if(propertyType==PROPERTY_AREA){
                 //use the shoelace formula for area
                 return 0.5f*fabsf(t->x1*(t->y2 - t->y3)+ t->x2*(t->y3 - t->y1) +t->x3*(t->y1 - t->y2));
-            if (propertyType==PROPERTY_PERIMETER) retrun(a+b+c);
+            }
+            if (propertyType==PROPERTY_PERIMETER) return a+b+c;
             if (propertyType == PROPERTY_DISTANCE) { 
                 float centX = (t->x1 + t->x2 + t->x3) / 3.0f;
                 float centY = (t->y1 + t->y2 +t->y3) / 3.0f;
@@ -86,7 +87,6 @@ float calculateProperty(void *shapePtr ,int propertyType){
             }
             break;
         }
-    }
         case TYPE_SQUARE:{
             Square *sq=(Square *)shapePtr;
             if (propertyType==PROPERTY_AREA)return sq->side * sq->side;
@@ -94,7 +94,7 @@ float calculateProperty(void *shapePtr ,int propertyType){
             if(propertyType == PROPERTY_DISTANCE) return sqrtf(sq->x * sq->x + sq->y*sq->y);
             break;
         }
-        case TYPE_RECTANGLE:{
+        case TYPE_RECTANGLE :{
              Rectangle *r=(Rectangle *)shapePtr;
             if (propertyType==PROPERTY_AREA)return r->width * r->hight;
             if (propertyType==PROPERTY_PERIMETER) return 2.0f * (r->width +r->hight);
@@ -160,14 +160,14 @@ float calculateProperty(void *shapePtr ,int propertyType){
 
             //polymorphic property output
             printf("Polymorphic Graphic Engine Report");
-            printf("%-12s | %-12s | %-18s\n","Shape","Area","Perimeter","Distance from Origin");
+            printf("%-12s | %-12s | %-18s | %-18s\n","Shape","Area","Perimeter","Distance from Origin");
 
             for(int i=0;i<totalShapes;i++){
                 float area=calculateProperty(shapes[i],PROPERTY_AREA);
                 float peri=calculateProperty(shapes[i],PROPERTY_PERIMETER);
                 float dist=calculateProperty(shapes[i],PROPERTY_DISTANCE);
 
-                printf("%-12s | %-12.2f |%-12.2f|%-18.2f\n",shapeNames[i],area,peri,dist);
+                printf("%-12s | %-12.2f | %-18.2f | %-18.2f\n",shapeNames[i],area,peri,dist);
             }
             //freeing allocated memory for shapes and void pointers,lets clense heap from the terrifing void pointer based allocated memory
             for(int i=0;i<totalShapes;i++){
