@@ -39,4 +39,60 @@ int main()
             offSet = 1 + 2 * (row - (2 * n - 1));
             innerLeft = centerCol - offSet;
             innerRight = centerCol + offSet;
-        }}
+        }
+ if (row == n - 1)
+        {
+            // horizontal arms with n stars on the both side
+            for (col = 0; col < width; col++)
+            {
+                if (col < n || col >= width - n)
+                {
+                    printf("*");
+                }
+                else
+                {
+                    printf(" ");
+                }
+            }
+        }
+        else
+        {
+            for (col = 0; col < width; col++)
+            {
+                if (col == leftPosition || col == rightPosition || col == innerLeft || col == innerRight)
+                {
+                    printf("*");
+                }
+                else
+                {
+                    printf(" ");
+                }
+            }
+        }
+
+        printf("\n");
+
+        // update the position outside for the upcoming row
+        if (row < n - 1)
+        {
+            leftPosition--;
+            rightPosition++;
+        }
+        else if (row == n - 1)
+        {
+            leftPosition = 1;
+            rightPosition = width - 2;
+        }
+        else if (row < 2 * n - 2)
+        {
+            leftPosition++;
+            rightPosition--;
+        }
+        else
+        {
+            leftPosition--;
+            rightPosition++;
+        }
+    }
+
+    return 0;}
