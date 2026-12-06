@@ -1,0 +1,27 @@
+* Pentagon pattern
+ * side length is odd(2n-1)
+ * center is in the middle column of a odd size grid
+ */
+
+#include <stdio.h>
+
+int main()                                                         
+ 
+{
+    int n;
+    int row;
+    int col;
+    int width;
+    int centerCol;
+    int leftPosition;
+    int rightPosition;
+    int halfBase;
+
+    printf("Enter an odd number n: ");
+    scanf("%d", &n);
+
+    width = 2 * n - 1;
+    middle_column = width / 2;
+    leftPosition = centerCol;
+    rightPosition = centerCol;
+    halfBase = n / 2;
