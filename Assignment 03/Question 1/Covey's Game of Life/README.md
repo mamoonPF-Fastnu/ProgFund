@@ -15,7 +15,23 @@
           <p>2nd Generations --> Next_Grid(the 0th generations grid acts as the 2nd generations grid , only two grid manipulate as multiple generations by swapping)</p>
           <br>
           <br><br>
-         <br><h1>PSEUDOCODE</h1><\b>
+         <b><h1>Pseudocde</h1></b>
+         <img width="2357" height="3555" alt="Scanned_20261128-1811-01" src="https://github.com/user-attachments/assets/3a60255c-ad86-4343-993d-3f5e52ab88e1" /><br>
+         <img width="2284" height="3438" alt="Scanned_20261128-1811-02" src="https://github.com/user-attachments/assets/8155fba2-3a81-435b-a04c-08543c89ee6a" /><br>
+         <img width="2254" height="3505" alt="Scanned_20261128-1811-03" src="https://github.com/user-attachments/assets/a8d28ea8-07a8-4d57-a98e-544da2359739" /><br>
+         <img width="2426" height="3584" alt="Scanned_20261128-1811-04" src="https://github.com/user-attachments/assets/d5029089-31dc-4865-b3e3-c9d313d2d0cf" /<br> 
+         
+         
+
+         <b><h1>Flowchart<h1></b>
+         <img width="2214" height="3569" alt="Scanned_20261128-1811-05" src="https://github.com/user-attachments/assets/19c88d5e-f84a-4047-acb7-efe217783ff8" /><br>
+
+
+         
+
+
+
+
          
                   
         
