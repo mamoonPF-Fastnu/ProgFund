@@ -1,0 +1,42 @@
+/*
+ * side length is n which is odd pls no even or decimals or negatives , keep it simple user
+ * center is at the middle column
+ * size is [(3n - 2) rows] , [(4n - 3) columns)]
+ */
+
+#include <stdio.h>
+
+int main()
+{
+    int n;
+    int row;
+    int col;
+    int totalRows;
+    int width;
+    int centerCol;
+    int leftPosition;
+    int rightPosition;
+    int innerLeft;
+    int innerRight;
+    int offSet;
+
+    printf("Enter an odd number n: ");
+    scanf("%d", &n);
+
+    totalRows = 3 * n - 2;
+    width = 4 * n - 3;
+    centerCol = width / 2;
+    leftPosition = centerCol;
+    rightPosition = centerCol;
+
+    for (row = 0; row < totalRows; row++)
+    {
+        innerLeft = -1;
+        innerRight = -1;
+
+        if (row >= 2 * n - 1 && row < totalRows - 1)
+        {
+            offSet = 1 + 2 * (row - (2 * n - 1));
+            innerLeft = centerCol - offSet;
+            innerRight = centerCol + offSet;
+        }}
