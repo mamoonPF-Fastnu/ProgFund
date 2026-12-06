@@ -7,3 +7,10 @@ The program uses nested for loops and changing column positions to create the pe
 3. centerCol identifies the middle column.<br>
 4. Both sides initially start at the center.<br>
 5. halfBase determines how far the bottom stars extend from the center.<br></p>
+
+<h1><b>Pseudocode</b></h1>
+<br>
+<h1><b>Flowchart</b></h1>
+<br>
+<br>
+<h1><b>OUTPUT SCREENSHOTS</b></h1>
