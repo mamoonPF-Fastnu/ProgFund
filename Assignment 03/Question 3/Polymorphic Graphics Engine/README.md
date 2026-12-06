@@ -7,3 +7,6 @@ It takes void  pointer and type of property type we want (Area,Perimeter etc).<b
 The void pointers for the five shapes store address of first member of that respective shape. It is typecasted to identify which shape type it is and then by using switch operators . We narrow down to the shape for which we are gonna find the properties associated to it using its dimensions.<br></p>
 
 <b><h1>Pseudocode</h1><b>
+<img width="2220" height="3582" alt="Scanned_20261206-1208" src="https://github.com/user-attachments/assets/bebbe692-15b5-4a0b-8c2a-73e63d7526b2" /><br>
+<br>
+<b><h1>Flowchart<h1><b>
