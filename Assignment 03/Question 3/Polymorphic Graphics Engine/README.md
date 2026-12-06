@@ -12,7 +12,7 @@ The void pointers for the five shapes store address of first member of that resp
 <b><h1>Flowchart</h1><b>
 <img width="2239" height="3500" alt="Scanned_20261206-1206" src="https://github.com/user-attachments/assets/ec5acea4-34c1-4545-bfc6-6a06410f746e" /><br>
 
-<b><h1>Output Screenshots</h1><b><p Only one screenshot as the input is predefined and not user input</p>
+<b><h1>Output Screenshots</h1><b><p> Only one screenshot as the input is predefined and not user input</p>
 <img width="1477" height="753" alt="image" src="https://github.com/user-attachments/assets/ef2b8ff7-6e47-4e7a-baf3-1791bbc94ea4" />
 
 
