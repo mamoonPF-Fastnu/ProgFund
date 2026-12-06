@@ -1,6 +1,7 @@
 <h1><b>MINI REPORT</b></h1>
 <h2> Introduction</h2> <br>
-This program prints a star pattern using nested for loops and conditional statements. The pattern is formed by controlling the positions of stars in each row and column.
+<p>This program prints a star pattern using nested for loops and conditional statements. The pattern is formed by controlling the positions of stars in each row and column.<br>
+I used loops to print the upper half and then the lower half using if else to verify the upper and lower half . The upper half and lower half are mirror opposite images of each others so when we increase position for upward half for outward expand , we also to decrease the positions for downward half for inward contracts.</p>
 <h2>Program Requirements</h2>
 <ol>
 <li>Take an odd positive integer n as input.</li>
@@ -9,9 +10,9 @@ This program prints a star pattern using nested for loops and conditional statem
 <li>Use loops and conditions to control star positions.</li><br>
 <h2>3. Pattern Dimensions</h2><br>
 The program calculates its dimensions using:<br>
-<h5>Total rows: 3 * n - 2<br>
+<h3>Total rows: 3 * n - 2<br>
 Total columns: 4 * n - 3<br>
-Center column: width / 2</h5>
+Center column: width / 2</h3>
 
 <h1><b>Pseudocode</b></h1>
 <br>
@@ -19,7 +20,7 @@ Center column: width / 2</h5>
 <br>
 <br>
 <h1><b>Output Screenshots</b></h1>
-<h5>Sample 1</h5><br>
+<h2>Sample 1</h2><br>
 <br>
-<h5>Sample 2</h5><br>
+<h2>Sample 2</h2><br>
 <br>
