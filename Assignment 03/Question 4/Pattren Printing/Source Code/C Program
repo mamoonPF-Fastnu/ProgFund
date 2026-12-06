@@ -1,4 +1,4 @@
-* Pentagon pattern
+/* Pentagon pattern
  * side length is odd(2n-1)
  * center is in the middle column of a odd size grid
  */
@@ -30,9 +30,9 @@ int main()
     {
         if (row == width - 1)// print the bottom  with n stars in the middle
         {
-            for (column = 0; column < width; column++)
+            for (col = 0; col < width; col++)
             {
-                if (column >= centerCol - halfBase && column <= centerCol + halfBase)
+                if (col >= centerCol - halfBase && col <= centerCol + halfBase)
                 {
                     printf("*");
                 }
@@ -45,9 +45,9 @@ int main()
         else
         {
             // print left and right sides of the pentagon
-            for (column = 0; column <= right_position; column++)
+            for (col = 0; col <= rightPosition; col++)
             {
-                if (column == left_position || column == right_position)
+                if (col == leftPosition || col == rightPosition)
                 {
                     printf("*");
                 }
@@ -61,18 +61,18 @@ int main()
         printf("\n");
 
         // move sides outward until middle row, then inward
-        if (row < middle_column)  /*Pentagon top half is a cone like shape which is expanding outwards
+        if (row < centerCol)  /*Pentagon top half is a cone like shape which is expanding outwards
 		                           after center move inward now,the top part and bottom part are mirror images but upside
 								   down relative to the other side*/
         
         {
-            left_position--;
-            right_position++;
+            leftPosition--;
+            rightPosition++;
         }
         else
         {
-            left_position++;
-            right_position--;
+            leftPosition++;
+            rightPosition--;
         }
     }
 
