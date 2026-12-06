@@ -57,6 +57,8 @@ By recursively decomposing an N-point DFT into two half-size (N/2)-point sub-tra
 <p align="center">
   <b>O(N log<sub>2</sub>N)</b>
 </p>
+<br><br>
+<b><h1> Pseudocode</h1></b>
 
 <h1 align="center" text="bold"> INPUT &O OUTPUT SCREENSHOTS</h1>
  <h2><p align="center">Sample 1</p></h2> 
