@@ -14,7 +14,16 @@
         <br> 1st Generations -->  Curr_grid <br> <br>
           <p>2nd Generations --> Next_Grid(the 0th generations grid acts as the 2nd generations grid , only two grid manipulate as multiple generations by swapping)</p>
           <br>
-          <br>
+          <br><br>
+         <br><h1>PSEUDOCODE</h1><\b>
+         
+                  
+        
+
+
+
+
+
 
 <h2 align="center">INPUT &OUTPUT SCREENSHOTS</h2>
 <h2><p>Sample 1</p></h2>
