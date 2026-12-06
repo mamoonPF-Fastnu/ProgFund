@@ -25,3 +25,56 @@ int main()
     leftPosition = centerCol;
     rightPosition = centerCol;
     halfBase = n / 2;
+    
+    for (row = 0; row < width; row++)
+    {
+        if (row == width - 1)// print the bottom  with n stars in the middle
+        {
+            for (column = 0; column < width; column++)
+            {
+                if (column >= centerCol - halfBase && column <= centerCol + halfBase)
+                {
+                    printf("*");
+                }
+                else
+                {
+                    printf(" ");
+                }
+            }
+        }
+        else
+        {
+            // print left and right sides of the pentagon
+            for (column = 0; column <= right_position; column++)
+            {
+                if (column == left_position || column == right_position)
+                {
+                    printf("*");
+                }
+                else
+                {
+                    printf(" ");
+                }
+            }
+        }
+
+        printf("\n");
+
+        // move sides outward until middle row, then inward
+        if (row < middle_column)  /*Pentagon top half is a cone like shape which is expanding outwards
+		                           after center move inward now,the top part and bottom part are mirror images but upside
+								   down relative to the other side*/
+        
+        {
+            left_position--;
+            right_position++;
+        }
+        else
+        {
+            left_position++;
+            right_position--;
+        }
+    }
+
+    return 0;
+}
