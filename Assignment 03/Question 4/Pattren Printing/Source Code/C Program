@@ -21,7 +21,7 @@ int main()
     scanf("%d", &n);
 
     width = 2 * n - 1;
-    middle_column = width / 2;
+    centerCol = width / 2;
     leftPosition = centerCol;
     rightPosition = centerCol;
     halfBase = n / 2;
