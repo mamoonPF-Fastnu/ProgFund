@@ -16,7 +16,7 @@ The program uses nested for loops and changing column positions to create the pe
 <h1><b>OUTPUT SCREENSHOTS</b></h1>
 <h1>Sample 1:</h1><br>
 <img width="1480" height="758" alt="Screenshot 2026-12-06 233330" src="https://github.com/user-attachments/assets/1a981c97-ecff-4239-8b95-3915bfa00def" /><br>
-<h1>Sample h2:</h1><br>
+<h1>Sample 2:</h1><br>
 <img width="1469" height="757" alt="Screenshot 2026-12-06 233407" src="https://github.com/user-attachments/assets/83a288ad-4c3e-41d3-a2ea-8d2af6194c5c" /><br>
 
 
