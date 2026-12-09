@@ -3,6 +3,11 @@ setlocal
 
 cd /d "%~dp0"
 
+set "N=%~1"
+if not defined N (
+    set /p "N=Enter N: "
+)
+
 gcc -x c "C Program" -o "TaxiCabNumber.exe"
 if errorlevel 1 (
     echo.
@@ -12,6 +17,6 @@ if errorlevel 1 (
 )
 
 echo.
-"TaxiCabNumber.exe"
+"TaxiCabNumber.exe" "%N%"
 echo.
 pause
