@@ -1,0 +1,25 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+#define PROPERTY_AREA 1
+#define PERIMETER 2
+#define DISTANCE 3
+
+#define TYPE_DOT 1
+#define TYPE_LINE 2
+
+// make two shapes , a dot and a line to switch between them using polymorphism (void pointer)
+typedef struct {
+    int type;
+    double x;
+    double y;
+}Dot;
+
+typedef struct{
+    int type;
+    double x1,y1;
+    double x2,y2; 
+}Line;
+
+
