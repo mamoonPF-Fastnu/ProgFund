@@ -21,5 +21,68 @@ typedef struct{
     double x1,y1;
     double x2,y2; 
 }Line;
+// length of the line that we be joining two points
+double calculateProperty(void *shape,int propertyType){
+    Line *line=(Line *)shape;
+    double xdiff=line->x2 - line->x1;
+    double ydiff=line->y2 - line->y1;
+
+    if (propertyType==0){// 0=lenght
+        return sqrt(xdiff*xdiff +ydiff*ydiff);// distance formula
+        }
+    return 0; // shape is a dot not a line so no distance 
+    }
+Line* computeConvexhull(const Dot* points,int n,int* hullEdgeCount){
+    Line *hullLines=malloc(n*sizeof(Line));
+    int LeftPoint=0; //starting point of convex hull
+     
+    for(int i=1;i<n;i++){
+        if(points[i].x <points[LeftPoint].x){
+            LeftPoint=i; // we want the furthurest left point
+        }
+    }
+    int currentPoint=LeftPoint;//start
+    hullEdgeCount=0;
+
+    //making comvex hull
+    do{
+        int nextpoint=(currentPoint+1)%n;
+        // initial temporary next point is +1 to current and Mod helps us to stay in bound (safe from out of bounds error)
+
+        for(int i=0;i<n;i++){
+            if(i==currentPoint) continue;//no self comparision
+
+            /*now crossprodut of Vector 1 (starting left most point to next point)
+            and a vector 2 currentpoint to iTh point is +ve
+            it mean iTH Point is further to left than next point
+            hence become the next point*/
+
+             double cross = (points[nextpoint].x - points[currentPoint].x) * (points[i].y - points[current_point].y) - 
+                           (points[nextpoint].y - points[currentPoint].y) * (points[i].x - points[current_point].x);
+
+            if (cross > 0) {
+                nextpoint = i;
+            }
+        }
+
+        hullLines[*hullEdgeCount].type = 1; // 1: line
+        // populating starting and terminating points of the line-segment
+        hullLines[*hullEdgeCount].x1 = points[currentPoint].x;
+        hullLines[*hullEdgeCount].y1 = points[currentPoint].y;
+        hullLines[*hullEdgeCount].x2 = points[nextpoint].x;
+        hullLines[*hullEdgeCount].y2 = points[nextpoint].y;
+
+        *hullEdgeCount = *hullEdgeCount + 1; // a line-segment added
+        currentPoint = nextpoint; // moving to the next line segment; the terminating point of the last line segment is the starting point of the next line segment
+
+    } while (currentPoint != LeftPoint); // until we reach back to the dot where we started
+
+    return hullLines;
+
+        }
+    }
+
+}
+
 
 
