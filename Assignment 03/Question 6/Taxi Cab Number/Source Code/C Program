@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <limits.h>
 #include <stdint.h>
+#include <errno.h>
 
 typedef struct {
     unsigned long long a;
@@ -60,15 +61,29 @@ int addPair(Pair **pairs, size_t *count, size_t *capacity,
 }
 
 int main(int argc, char *argv[]) {
-    if (argc != 2) {
-        printf("Usage: %s <N>\n", argv[0]);
+    char input[64];
+    const char *numberText;
+
+    /* argc includes the program name: 1 means prompt, 2 means N was supplied. */
+    if (argc == 1) {
+        printf("Enter N: ");
+        if (scanf("%63s", input) != 1) {
+            printf("Failed to read input.\n");
+            return 1;
+        }
+        numberText = input;
+    } else if (argc == 2) {
+        numberText = argv[1];
+    } else {
+        printf("Usage: %s [N]\n", argv[0]);
         return 1;
     }
 
+    errno = 0;
     char *endptr;
-    unsigned long long requested = strtoull(argv[1], &endptr, 10);
-    if (argv[1][0] == '-' || endptr == argv[1] ||
-        *endptr != '\0' || requested == 0) {
+    unsigned long long requested = strtoull(numberText, &endptr, 10);
+    if (numberText[0] == '-' || endptr == numberText ||
+        *endptr != '\0' || requested == 0 || errno == ERANGE) {
         printf("Invalid input. Please enter a positive integer.\n");
         return 1;
     }
