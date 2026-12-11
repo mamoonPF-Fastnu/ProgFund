@@ -4,13 +4,13 @@
 #include <stdint.h>
 #include <errno.h>
 
-typedef struct {
+typedef struct {// make a struct alias called Pair
     unsigned long long a;
     unsigned long long b;
     unsigned long long cubeSum;
 } Pair;
 
-int comparePairs(const void *p1, const void *p2) {
+int comparePairs(const void *p1, const void *p2) { //comparing two pairs , their sum and individual numbers
     const Pair *pair1 = p1;
     const Pair *pair2 = p2;
 
@@ -23,7 +23,7 @@ int comparePairs(const void *p1, const void *p2) {
     return 0;
 }
 
-int getCube(unsigned long long n, unsigned long long *result) {
+int getCube(unsigned long long n, unsigned long long *result) {// getting the cube
     if (n != 0 && n > ULLONG_MAX / n) {
         return 0;
     }
@@ -37,7 +37,7 @@ int getCube(unsigned long long n, unsigned long long *result) {
 
 int addPair(Pair **pairs, size_t *count, size_t *capacity,
             unsigned long long a, unsigned long long b,
-            unsigned long long sum) {
+            unsigned long long sum) {// as this is a Dynamically allocated grid of structs(Pairs) so if the number of pair exceeded the preset limit , expand the limit
     if (*count == *capacity) {
         size_t newCapacity = (*capacity == 0) ? 100 : *capacity * 2;
         if (*capacity > SIZE_MAX / 2 ||
@@ -60,7 +60,7 @@ int addPair(Pair **pairs, size_t *count, size_t *capacity,
     return 1;
 }
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[]) {// command line arguement input on terminal and runbat
     char input[64];
     const char *numberText;
 
