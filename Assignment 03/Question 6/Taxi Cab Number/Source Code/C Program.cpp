@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
+#include <stdint.h>
 
 typedef struct {
     unsigned long long a;
@@ -11,7 +13,6 @@ int comparePairs(const void *p1, const void *p2) {
     const Pair *pair1 = p1;
     const Pair *pair2 = p2;
 
-    /* group equal sums together; operand ordering makes ties deterministic. */
     if (pair1->cubeSum < pair2->cubeSum) return -1;
     if (pair1->cubeSum > pair2->cubeSum) return 1;
     if (pair1->a < pair2->a) return -1;
@@ -22,7 +23,6 @@ int comparePairs(const void *p1, const void *p2) {
 }
 
 int getCube(unsigned long long n, unsigned long long *result) {
-    /* Check each multiplication before doing it so the cube cannot wrap. */
     if (n != 0 && n > ULLONG_MAX / n) {
         return 0;
     }
@@ -38,7 +38,6 @@ int addPair(Pair **pairs, size_t *count, size_t *capacity,
             unsigned long long a, unsigned long long b,
             unsigned long long sum) {
     if (*count == *capacity) {
-        /* grow geometrically to avoid reallocating for every new pair. */
         size_t newCapacity = (*capacity == 0) ? 100 : *capacity * 2;
         if (*capacity > SIZE_MAX / 2 ||
             newCapacity > SIZE_MAX / sizeof(Pair)) {
@@ -83,8 +82,6 @@ int main(int argc, char *argv[]) {
     for (;;) {
         count = 0;
 
-        /* build every unordered pair up to this bound; b starts at a so
-           the same two cubes are not stored again in reverse order. */
         for (unsigned long long a = 1; a <= limit; a++) {
             unsigned long long cubeA;
             if (!getCube(a, &cubeA)) {
@@ -112,8 +109,6 @@ int main(int argc, char *argv[]) {
         qsort(pairs, count, sizeof(Pair), comparePairs);
         foundCount = 0;
 
-        /* ach equal-sum run is one candidate number. It qualifies only if
-           the run contains at least two different cube pairs. */
         for (size_t i = 0; i < count;) {
             size_t j = i + 1;
             unsigned long long sum = pairs[i].cubeSum;
@@ -139,7 +134,6 @@ int main(int argc, char *argv[]) {
         if (foundCount >= requested) {
             break;
         }
-        /* expand the search and rebuild the pair list to include larger cubes. */
         if (limit > ULLONG_MAX / 2) {
             printf("Search limit exceeded.\n");
             free(pairs);
@@ -149,7 +143,6 @@ int main(int argc, char *argv[]) {
     }
 
     foundCount = 0;
-    /* pairs are sorted, so qualifying runs are printed in sum order. */
     for (size_t i = 0; i < count && foundCount < requested;) {
         size_t j = i + 1;
         unsigned long long sum = pairs[i].cubeSum;
