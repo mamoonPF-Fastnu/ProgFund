@@ -7,7 +7,7 @@
             "args": [
                 "-x",
                 "c",
-                "${workspaceFolder}\\Assignment 03\\Question 6\\Taxi Cab Number\\Source Code\\C Program.cpp",
+                "${workspaceFolder}\\Assignment 03\\Question 6\\Taxi Cab Number\\Source Code\\C Program",
                 "-o",
                 "${workspaceFolder}\\Assignment 03\\Question 6\\Taxi Cab Number\\Source Code\\TaxiCabC.exe"
             ],
