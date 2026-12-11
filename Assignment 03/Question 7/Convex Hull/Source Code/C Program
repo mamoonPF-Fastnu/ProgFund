@@ -57,8 +57,8 @@ Line* computeConvexhull(const Dot* points,int n,int* hullEdgeCount){
             it mean iTH Point is further to left than next point
             hence become the next point*/
 
-             double cross = (points[nextpoint].x - points[currentPoint].x) * (points[i].y - points[current_point].y) - 
-                           (points[nextpoint].y - points[currentPoint].y) * (points[i].x - points[current_point].x);
+             double cross = (points[nextpoint].x - points[currentPoint].x) * (points[i].y - points[currentPoint].y) - 
+                           (points[nextpoint].y - points[currentPoint].y) * (points[i].x - points[currentPoint].x);
 
             if (cross > 0) {
                 nextpoint = i;
@@ -79,10 +79,46 @@ Line* computeConvexhull(const Dot* points,int n,int* hullEdgeCount){
 
     return hullLines;
 
-        }
+    }
+int main(){
+    FILE *file =fopen("cords.txt","r");//opening file in read mode
+    int numPoints;
+    fscanf(file,"%d",&numPoints);// first input is an int
+Dot *points=malloc(numPoints*sizeof(Dot)); //array of structs(dot)1D array of struct pointers to structs
+
+//reading points 
+for(int i=0;i,numPoints;i++){
+        fscanf(file, "%lf,%lf", &points[i].x, &points[i].y); // reading in csv format: x,y
+        points[i].type = 0; // 0=Dot
+    }
+    fclose(file);
+
+    int hullEdgeCount;
+    Line *hullLines=computeConvexhull(points,numPoints,&hullEdgeCount);
+
+    double totalPerimeter=0;
+    for(int i=0;i<hullEdgeCount;i++){
+        double lineLength=calculateProperty(&hullLines[i],0);//0=length
+
+        //edge:(x1,y1) to (x2,y2)
+        printf("edge %d: (%.4lf, %.4lf) to (%.4lf, %.4lf) length = %.4lf\n", 
+               i + 1, hullLines[i].x1, hullLines[i].y1, 
+               hullLines[i].x2, hullLines[i].y2, lineLength);
+
+        totalPerimeter += lineLength; // perimeter is sum_of_lengths_of_all_edges
     }
 
+    printf("totalperimeter = %.4lf\n", totalPerimeter);
+
+    free(points);
+    free(hullLines);
+
+    return 0;
 }
+    
+
+
+
 
 
 
