@@ -42,7 +42,7 @@ Line* computeConvexhull(const Dot* points,int n,int* hullEdgeCount){
         }
     }
     int currentPoint=LeftPoint;//start
-    hullEdgeCount=0;
+    *hullEdgeCount=0;
 
     //making comvex hull
     do{
@@ -87,7 +87,7 @@ int main(){
 Dot *points=malloc(numPoints*sizeof(Dot)); //array of structs(dot)1D array of struct pointers to structs
 
 //reading points 
-for(int i=0;i,numPoints;i++){
+for(int i=0;i<numPoints;i++){
         fscanf(file, "%lf,%lf", &points[i].x, &points[i].y); // reading in csv format: x,y
         points[i].type = 0; // 0=Dot
     }
