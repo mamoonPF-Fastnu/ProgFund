@@ -44,7 +44,7 @@
 <h2 align="center">INPUT &OUTPUT SCREENSHOTS</h2>
 <h2><p>Sample 1</p></h2>
 <img width="636" height="598" alt="Sample 1" src="https://github.com/user-attachments/assets/3f54d278-95c0-45f6-bfe3-9fc8247fa028" />
-<img width="163" height="779" alt="Screenshot 2026-11-28 164405" src="https://github.com/user-attachments/assets/94744806-cb73-4669-b3af-907379f5c2f4" />
+<img width="1480" height="755" alt="image" src="https://github.com/user-attachments/assets/365b4b05-2832-41d7-adea-084292c42c78" />
 <br><br>
 <h2><p>Sample 2</p></h2>
 <img width="329" height="488" alt="Sample 2" src="https://github.com/user-attachments/assets/3245cd99-0a01-40cb-b996-06005304cf2d" />
