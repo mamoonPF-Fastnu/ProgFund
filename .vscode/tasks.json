@@ -9,7 +9,7 @@
                 "c",
                 "${workspaceFolder}\\Assignment 03\\Question 6\\Taxi Cab Number\\Source Code\\C Program",
                 "-o",
-                "${workspaceFolder}\\Assignment 03\\Question 6\\Taxi Cab Number\\Source Code\\TaxiCabC.exe"
+                "${workspaceFolder}\\Assignment 03\\Question 6\\Taxi Cab Number\\Source Code\\C Program.exe"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -21,7 +21,7 @@
         {
             "type": "process",
             "label": "Run Taxi Cab Number",
-            "command": "${workspaceFolder}\\Assignment 03\\Question 6\\Taxi Cab Number\\Source Code\\TaxiCabC.exe",
+            "command": "${workspaceFolder}\\Assignment 03\\Question 6\\Taxi Cab Number\\Source Code\\C Program.exe",
             "args": [
                 "1"
             ],
@@ -41,10 +41,11 @@
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
+                "-x",
+                "c",
                 "${file}",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe",
-                ""
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
             ],
             "options": {
                 "cwd": "C:/msys64/ucrt64/bin"

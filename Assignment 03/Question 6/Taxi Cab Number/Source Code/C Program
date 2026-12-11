@@ -10,8 +10,8 @@ typedef struct {
 } Pair;
 
 int comparePairs(const void *p1, const void *p2) {
-    const Pair *pair1 = (const Pair *)p1;
-    const Pair *pair2 = (const Pair *)p2;
+    const Pair *pair1 = p1;
+    const Pair *pair2 = p2;
 
     if (pair1->cubeSum < pair2->cubeSum) return -1;
     if (pair1->cubeSum > pair2->cubeSum) return 1;
@@ -44,7 +44,7 @@ int addPair(Pair **pairs, size_t *count, size_t *capacity,
             return 0;
         }
 
-        Pair *newPairs = (Pair *)realloc(*pairs, newCapacity * sizeof(Pair));
+        Pair *newPairs = realloc(*pairs, newCapacity * sizeof(Pair));
         if (newPairs == NULL) {
             return 0;
         }
